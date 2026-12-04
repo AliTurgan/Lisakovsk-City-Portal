@@ -1,0 +1,125 @@
+:root {
+    --main-color: #ffa500;
+    --main-color-transparent: #ffa50022;
+    --second-color: #0099FF;
+    --second-color-transparent: #0099FF22;
+    --main-font: Arial, Helvetica, sans-serif;
+    --background: #fff;
+    --menu-color: #fff;
+    --text-color: #000;
+    --border-lines: #333
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--background);
+    font-family: var(--main-font);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body.dark {
+    --main-color: #ffa500;
+    --main-color-transparent: #ffa6007c;
+    --second-color-transparent: #0099ff83;
+    --background: #222;
+    --menu-color: #333;
+    --text-color: #fff;
+    --border-lines:#999;
+}
+
+.header {
+    transition: 0.2s ease-in-out;
+    position: fixed;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--menu-color);
+    padding: 12px 3%;
+    min-height: 75px;
+    width: 100%;
+    color: var(--text-color);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
+}
+
+.headerLogo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.headerLogo img {
+    height: 50px;
+    width: 100%;
+}
+
+.headerLogo a {
+    text-decoration: none;
+}
+
+.headerLogo h1 {
+    color: var(--text-color);
+    font-size: 160%;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.buttons a, button {
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.2s ease-in-out;
+}
+
+.buttons a:hover,
+.buttons #buttonHovered {
+    background-color: var(--main-color-transparent);
+    color: var(--main-color);
+}
+
+#weather:hover {
+    background-color: var(--second-color-transparent);
+    color: var(--second-color)
+}
+
+main {
+    margin-top: 100px;
+    margin-right: 5%;
+    margin-left: 5%;
+    flex: 1 0 auto;
+    min-width: 0;
+    transition: 0.2s ease-in-out;
+}
+
+h1 {
+    font-size: 500%;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #080808;
+    border-top: 1px solid var(--border-lines);
+    text-align: center;
+    padding: 25px;
+    color: var(--main-color);
+    margin-top: 50px;
+}
