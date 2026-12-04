@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Lisakovsk.kz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header">
+            <div class="headerLogo">
+                <img src="../images/Lisakovsk_logo.png" alt="Логотип">
+                <a href="main.html">
+                    <h1>Лисаковск.kz</h1>
+                </a>
+                <nav class="buttons">
+                    <a href="https://www.gismeteo.kz/weather-lisakovsk-11047/10-days/" target="_blank" id="weather">
+                        -4°C
+                    </a>
+                </nav>
+            </div>
+            <nav class="buttons">
+                <button id="themeSwither">☀️</button>
+                <a href="main.html">Главная</a>
+                <a href="news.html">Новости</a>
+                <a href="forum.html">Форум</a>
+                <a href="ads.html">Объявления</a>
+                <a href="login.html">Войти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Обратная связь</h1>
+        <p>Ваше мнение помогает нам стать лучше!</p>
+        <form id="feedbackForm" novalidate>
+            <div class="form-group">
+                <label for="username">Ваше имя *</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Введите имя"
+                    required
+                >
+                <small class="error" id="nameError"></small>
+            </div>
+            <div class="form-group">
+                <label for="email">Электронная почта *</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Электронная почта"
+                    requered
+                >
+                <small class="error" id="emailError"></small>
+            </div>
+            <div class="form-group">
+                <label for="topic">Тема обращения *</label>
+                <select id="topic" required>
+                    <option value="">Выберите тему</option>
+                    <option value="idea">Предложение</option>
+                    <option value="problem">Сообщить об ошибке</option>
+                    <option value="question">Вопрос</option>
+                    <option value="review">Отзыв</option>
+                </select>
+                <small class="error" id="topicError"></small>
+            </div>
+            <div class="form-group">
+                <label for="message">Ваше сообщение *</label>
+                <textarea
+                    id="message"
+                    rows="5"
+                    maxlength="500"
+                    placeholder="Опишите вашу идею или проблему..."
+                    required
+                    style="resize: vertical;"
+                ></textarea>
+                <p class="counter">
+                    <span id="charCount">0</span> / 500 символов
+                </p>
+                <small class="error" id="messageError"></small>
+            </div>
+            <fieldset class="form-group fieldset-box">
+                <legend>Предпочтительный способ связи</legend>
+                <div class="radio-group">
+                    <label class="inline-label">
+                        <input type="radio" name="contact" value="email" checked>По электронной почте
+                    </label>
+                        <label class="inline-label">
+                    <input type="radio" name="contact" value="none">Ответ не требуется
+                    </label>
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <label for="agreement">Согласие на обработку данных</label>
+                <input type="checkbox">
+                <small id="agreementError" class="error"></small>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn-primary">Отправить обращение</button>
+                <button type="button" id="previewBtn" class="btn-secondary">Предпросмотр</button>
+            </div>
+             <div id="result" aria-live="polite"></div>
+        </form>
+    </main>
+        
+    <script src="script.js"></script>
+    <footer>
+        <p>© 2026 Lisakovsk.kz | Информационный портал города Лисаковска</p>
+    </footer>
+</body>
+</html>
