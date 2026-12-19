@@ -4,3 +4,45 @@ themeSwitcher.addEventListener("click", function () {
     document.body.classList.toggle("dark");
     themeSwitcher.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const mainImg = document.getElementById("mainGalleryImg");
+    const caption = document.getElementById("galleryCaptionText");
+    const counter = document.getElementById("galleryCounter");
+    const thumbs = document.querySelectorAll(".thumb-item");
+    const prevBtn = document.getElementById("prevPhoto");
+    const nextBtn = document.getElementById("nextPhoto");
+
+    if (!mainImg || thumbs.length === 0) return;
+
+    let current = 0;
+
+    function showPhoto(index) {
+        // Зацикливаем переход: после последнего идёт первое, до первого — последнее
+        if (index < 0) index = thumbs.length - 1;
+        if (index >= thumbs.length) index = 0;
+        current = index;
+
+        const img = thumbs[current].querySelector("img");
+        mainImg.src = img.src;
+        mainImg.alt = img.alt;
+        caption.textContent = img.alt;
+        counter.textContent = `${current + 1} / ${thumbs.length}`;
+
+        // Обновляем активную рамку у миниатюр
+        thumbs.forEach(item => item.classList.remove("active"));
+        thumbs[current].classList.add("active");
+
+        // Прокручиваем ленту к выбранной миниатюре
+        thumbs[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+    }
+
+    // Клик по любой миниатюре
+    thumbs.forEach((thumb, i) => {
+        thumb.addEventListener("click", () => showPhoto(i));
+    });
+
+    // Кнопки «Назад» и «Вперёд»
+    prevBtn.addEventListener("click", () => showPhoto(current - 1));
+    nextBtn.addEventListener("click", () => showPhoto(current + 1));
+});
