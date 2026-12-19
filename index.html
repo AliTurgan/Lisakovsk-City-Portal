@@ -36,7 +36,7 @@
     </header>
 
     <main>
-        <img src="images/Lisakovsk_shanirak.jpg" alt="Панорама Лисаковска">
+        <img src="images/Project_Lisakovsk_poster.png" alt="Постер Лисаковска">
         <h2>Добро пожаловать в Лисаковск!</h2>
         <p>
             Lisakovsk.kz — информационный портал города Лисаковска.
@@ -142,35 +142,36 @@
         <p>В галерее представлены фотографии города Лисаковска и его окрестностей. Вы можете просмотреть их, 
             чтобы лучше познакомиться с нашим городом. Фото были сделаны в разные годы, лично автором этого портала.</p>
         <div class="gallery-showcase">
-            <!-- Большое превью -->
             <div class="gallery-main-view">
                 <button class="gallery-nav prev" id="prevPhoto" aria-label="Предыдущее фото">&#10094;</button>
                 <img id="mainGalleryImg" src="images/photo1.jpg" alt="Фото 1">
+                <video id="mainGalleryVideo" controls playsinline preload="metadata" style="display: none;"></video>
                 <button class="gallery-nav next" id="nextPhoto" aria-label="Следующее фото">&#10095;</button>
                 <div class="gallery-caption">
-                    <span id="galleryCaptionText">Фото 1</span>
+                    <span id="galleryCaptionText">ул. Комсомольская</span>
                     <span id="galleryCounter">1 / 15</span>
                 </div>
             </div>
 
-            <!-- Лента миниатюр со скроллом -->
             <div class="gallery-thumbs-list" id="galleryThumbs">
-                <div class="thumb-item active"><img src="images/photo1.jpg" alt="Фото 1"></div>
-                <div class="thumb-item"><img src="images/photo2.jpg" alt="Фото 2"></div>
-                <div class="thumb-item"><img src="images/photo3.jpg" alt="Фото 3"></div>
-                <div class="thumb-item"><img src="images/photo4.jpg" alt="Фото 4"></div>
-                <div class="thumb-item"><img src="images/photo5.jpg" alt="Фото 5"></div>
-                <div class="thumb-item"><img src="images/photo6.jpg" alt="Фото 6"></div>
-                <div class="thumb-item"><img src="images/photo7.jpg" alt="Фото 7"></div>
-                <div class="thumb-item"><img src="images/photo8.jpg" alt="Фото 8"></div>
-                <div class="thumb-item"><img src="images/photo9.jpg" alt="Фото 9"></div>
-                <div class="thumb-item"><img src="images/photo10.jpg" alt="Фото 10"></div>
-                <div class="thumb-item"><img src="images/photo11.jpg" alt="Фото 11"></div>
-                <div class="thumb-item"><img src="images/photo12.jpg" alt="Фото 12"></div>
-                <div class="thumb-item"><img src="images/photo13.jpg" alt="Фото 13"></div>
-                <div class="thumb-item"><img src="images/photo14.jpg" alt="Фото 14"></div>
-                <div class="thumb-item"><img src="images/photo15.jpg" alt="Фото 15"></div>
-                <div class="thumb-item"><img src="images/photo16.webp" alt="Фото 16"></div>
+                <div class="thumb-item active" data-video="images/video1.mp4">
+                    <img src="images/video1_preview.png" alt="Лисаковск с высоты">
+                </div>
+                <div class="thumb-item"><img src="images/photo2.jpg" alt="ул. Комсомольская"></div>
+                <div class="thumb-item"><img src="images/photo3.jpg" alt="Вид на город с высока"></div>
+                <div class="thumb-item"><img src="images/photo4.jpg" alt="Тоже, но снизу"></div>
+                <div class="thumb-item"><img src="images/photo5.jpg" alt="Виды на хрущевные микрорайоны"></div>
+                <div class="thumb-item"><img src="images/photo6.jpg" alt="Промышленная зона с самого далека"></div>
+                <div class="thumb-item"><img src="images/photo7.jpg" alt="Освещения домов со стороны внешних улиц"></div>
+                <div class="thumb-item"><img src="images/photo8.jpg" alt="Байтерек ночью"></div>
+                <div class="thumb-item"><img src="images/photo9.jpg" alt="Железные пути между городом и промышленной зоной"></div>
+                <div class="thumb-item"><img src="images/photo10.jpg" alt="Ночь в микрорайоне"></div>
+                <div class="thumb-item"><img src="images/photo11.jpg" alt="Самое лучшее что я снимал"></div>
+                <div class="thumb-item"><img src="images/photo12.jpg" alt="Гостиница Алина и наши высотки"></div>
+                <div class="thumb-item"><img src="images/photo13.jpg" alt="Виды на город из степей"></div>
+                <div class="thumb-item"><img src="images/photo14.jpg" alt="В центре"></div>
+                <div class="thumb-item"><img src="images/photo15.jpg" alt="Тоже в центре"></div>
+                <div class="thumb-item"><img src="images/photo16.webp" alt="Лисаковская пентаграмма"></div>
             </div>
         </div>
     </main>

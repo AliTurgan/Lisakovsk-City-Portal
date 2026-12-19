@@ -7,6 +7,7 @@ themeSwitcher.addEventListener("click", function () {
 
 document.addEventListener("DOMContentLoaded", () => {
     const mainImg = document.getElementById("mainGalleryImg");
+    const mainVid = document.getElementById("mainGalleryVideo")
     const caption = document.getElementById("galleryCaptionText");
     const counter = document.getElementById("galleryCounter");
     const thumbs = document.querySelectorAll(".thumb-item");
@@ -18,31 +19,50 @@ document.addEventListener("DOMContentLoaded", () => {
     let current = 0;
 
     function showPhoto(index) {
-        // Зацикливаем переход: после последнего идёт первое, до первого — последнее
         if (index < 0) index = thumbs.length - 1;
         if (index >= thumbs.length) index = 0;
         current = index;
 
         const img = thumbs[current].querySelector("img");
+        const videoSrc = thumbs[current].dataset.video;
         mainImg.src = img.src;
         mainImg.alt = img.alt;
+
         caption.textContent = img.alt;
         counter.textContent = `${current + 1} / ${thumbs.length}`;
 
-        // Обновляем активную рамку у миниатюр
-        thumbs.forEach(item => item.classList.remove("active"));
-        thumbs[current].classList.add("active");
+        if (videoSrc) {
+            mainImg.style.display = "none";
+            if (mainVid) {
+                mainVid.style.display = "block";
+                mainVid.poster = img.src;
+                if (mainVid.getAttribute("src") !== videoSrc) {
+                    mainVid.src = videoSrc;
+                }
+                mainVid.play().catch(() => {});
+            }
+        } else {
+            if (mainVid) {
+                mainVid.pause();
+                mainVid.style.display = "none";
+            }
+            mainImg.style.display = "block";
+            mainImg.src = img.src;
+            mainImg.alt = img.alt;
+        }
 
-        // Прокручиваем ленту к выбранной миниатюре
-        thumbs[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        thumbs.forEach(item => item.classList.remove("active"));
+        thumb.classList.add("active");
+
+        thumb.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
     }
 
-    // Клик по любой миниатюре
     thumbs.forEach((thumb, i) => {
         thumb.addEventListener("click", () => showPhoto(i));
     });
 
-    // Кнопки «Назад» и «Вперёд»
     prevBtn.addEventListener("click", () => showPhoto(current - 1));
     nextBtn.addEventListener("click", () => showPhoto(current + 1));
+
+    showPhoto(0);
 });
