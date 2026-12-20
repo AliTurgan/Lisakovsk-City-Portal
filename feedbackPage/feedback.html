@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Главная - Lisakovsk.kz</title>
+    <title>Обратная связь - Lisakovsk.kz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="CSS/style.css">
 </head>
 
@@ -14,7 +16,7 @@
         <div class="header">
             <div class="headerLogo">
                 <img src="../images/Lisakovsk_logo.png" alt="Логотип">
-                <a href="main.html">
+                <a href="../index.html">
                     <h1>Лисаковск.kz</h1>
                 </a>
                 <nav class="buttons">
@@ -24,38 +26,26 @@
                 </nav>
             </div>
             <nav class="buttons">
-                <button id="themeSwither">☀️</button>
+                <button id="themeSwither" type="button" aria-label="Переключить тему">🌙</button>
                 <a href="../index.html">Главная</a>
-                <a href="news.html">Новости</a>
-                <a href="forum.html">Форум</a>
-                <a href="ads.html">Объявления</a>
-                <a href="login.html">Войти</a>
+                <a href="../newsPage/index.html">Новости</a>
+                <a href="../loginPage/index.html">Войти</a>
             </nav>
         </div>
     </header>
 
-    <main class="container">
-        <h1>Обратная связь</h1>
+    <main class="container feedback-container">
+        <h2>Обратная связь</h2>
         <p>Ваше мнение помогает нам стать лучше!</p>
         <form id="feedbackForm" novalidate>
             <div class="form-group">
                 <label for="username">Ваше имя *</label>
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Введите имя"
-                    required
-                >
+                <input type="text" id="username" placeholder="Введите имя" required>
                 <small class="error" id="nameError"></small>
             </div>
             <div class="form-group">
                 <label for="email">Электронная почта *</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Электронная почта"
-                    requered
-                >
+                <input type="email" id="email" placeholder="Электронная почта" required>
                 <small class="error" id="emailError"></small>
             </div>
             <div class="form-group">
@@ -88,29 +78,35 @@
                 <legend>Предпочтительный способ связи</legend>
                 <div class="radio-group">
                     <label class="inline-label">
-                        <input type="radio" name="contact" value="email" checked>По электронной почте
+                        <input type="radio" name="contact" value="email" checked> По электронной почте
                     </label>
-                        <label class="inline-label">
-                    <input type="radio" name="contact" value="none">Ответ не требуется
+                    <label class="inline-label">
+                        <input type="radio" name="contact" value="none"> Ответ не требуется
                     </label>
                 </div>
             </fieldset>
-            <div class="form-group">
+            <div class="form-group agreement-group">
+                <input type="checkbox" id="agreement" required>
                 <label for="agreement">Согласие на обработку данных</label>
-                <input type="checkbox">
                 <small id="agreementError" class="error"></small>
             </div>
             <div class="actions">
                 <button type="submit" class="btn-primary">Отправить обращение</button>
                 <button type="button" id="previewBtn" class="btn-secondary">Предпросмотр</button>
             </div>
-             <div id="result" aria-live="polite"></div>
+            <div id="result" aria-live="polite"></div>
         </form>
     </main>
-        
-    <script src="JS/script.js"></script>
+
     <footer>
-        <p>© 2026 Lisakovsk.kz | Информационный портал города Лисаковска</p>
+        <div>
+            <p>© 2026 Lisakovsk.kz | Информационный портал города Лисаковска</p>
+        </div>
+        <a href="feedback.html">Обратная связь</a>
     </footer>
+
+    <script src="JS/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

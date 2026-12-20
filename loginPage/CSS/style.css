@@ -1,0 +1,285 @@
+:root {
+    --main-color: #ffa500;
+    --main-color-transparent: #ffa50022;
+    --second-color: #0099FF;
+    --second-color-transparent: #0099FF22;
+    --main-font: Arial, Helvetica, sans-serif;
+    --background: #fff;
+    --menu-color: #fff;
+    --text-color: #000;
+    --border-lines: #333
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h2, h3, h4, strong {
+    font-weight: 700;
+}
+
+body {
+    background-color: var(--background);
+    font-family: var(--main-font);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body.dark {
+    --main-color: #ffa500;
+    --main-color-transparent: #ffa6007c;
+    --second-color-transparent: #0099ff83;
+    --background: #222;
+    --menu-color: #333;
+    --text-color: #fff;
+    --border-lines:#999;
+}
+
+.header {
+    transition: 0.2s ease-in-out;
+    position: fixed;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--menu-color);
+    padding: 12px 3%;
+    min-height: 75px;
+    width: 100%;
+    color: var(--text-color);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
+}
+
+.headerLogo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.headerLogo img {
+    height: 50px;
+    width: 100%;
+}
+
+.headerLogo a {
+    text-decoration: none;
+}
+
+.headerLogo h1 {
+    font-weight: 700;
+    color: var(--text-color);
+    font-size: 160%;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.buttons a,
+.buttons button {
+    color: var(--text-color);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.2s ease-in-out;
+}
+
+.buttons a:hover,
+.buttons button:hover,
+.buttons #buttonHovered {
+    background-color: var(--main-color-transparent);
+    color: var(--main-color);
+}
+
+#weather:hover {
+    background-color: var(--second-color-transparent);
+    color: var(--second-color)
+}
+
+main {
+    margin-top: 100px;
+    margin-right: 5%;
+    margin-left: 5%;
+    flex: 1 0 auto;
+    min-width: 0;
+    transition: 0.2s ease-in-out;
+}
+
+h1 {
+    font-size: 500%;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #080808;
+    border-top: 1px solid var(--border-lines);
+    text-align: center;
+    padding: 25px;
+    color: var(--main-color);
+    margin-top: 50px;
+}
+
+.login-form {
+    max-width: 420px;
+    margin: 150px auto;
+    padding: 32px;
+    background-color: var(--menu-color);
+    border: 1px solid color-mix(in srgb, var(--border-lines) 25%, transparent);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.login-form h2 {
+    margin: 0;
+}
+
+.login-subtitle {
+    margin: 0 0 4px;
+    opacity: 0.75;
+    font-size: 0.95rem;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-lines);
+    background-color: var(--menu-color);
+    color: var(--text-color);
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 3px var(--main-color-transparent);
+}
+
+.password-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-box input {
+    padding-right: 42px;
+}
+
+.login-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.login-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.login-link {
+    color: var(--main-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-submit {
+    margin-top: 6px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--main-color);
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background-color: #e59400;
+}
+
+@media (max-width: 990px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 4%;
+        min-height: auto;
+    }
+
+    .headerLogo {
+        gap: 10px;
+    }
+
+    .headerLogo img {
+        height: 36px;
+        width: auto;
+    }
+
+    .headerLogo h1 {
+        font-size: 1.2rem;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .buttons a,
+    .buttons button {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        margin-top: 130px;
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+
+    main > img {
+        max-height: 240px;
+    }
+
+    .content-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 20px 15px;
+    }
+}

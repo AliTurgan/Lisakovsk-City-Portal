@@ -16,6 +16,10 @@
     padding: 0;
 }
 
+h2, h3, h4, strong {
+    font-weight: 700;
+}
+
 body {
     background-color: var(--background);
     font-family: var(--main-font);
@@ -67,6 +71,7 @@ body.dark {
 }
 
 .headerLogo h1 {
+    font-weight: 700;
     color: var(--text-color);
     font-size: 160%;
 }
@@ -77,8 +82,13 @@ body.dark {
     gap: 5px;
 }
 
-.buttons a, button {
+.buttons a,
+.buttons button {
     color: var(--text-color);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font: inherit;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -89,6 +99,7 @@ body.dark {
 }
 
 .buttons a:hover,
+.buttons button:hover,
 .buttons #buttonHovered {
     background-color: var(--main-color-transparent);
     color: var(--main-color);
@@ -122,4 +133,60 @@ footer {
     padding: 25px;
     color: var(--main-color);
     margin-top: 50px;
+}
+
+@media (max-width: 990px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 4%;
+        min-height: auto;
+    }
+
+    .headerLogo {
+        gap: 10px;
+    }
+
+    .headerLogo img {
+        height: 36px;
+        width: auto;
+    }
+
+    .headerLogo h1 {
+        font-size: 1.2rem;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .buttons a,
+    .buttons button {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        margin-top: 130px;
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+
+    main > img {
+        max-height: 240px;
+    }
+
+    .content-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 20px 15px;
+    }
 }

@@ -17,6 +17,10 @@
     padding: 0;
 }
 
+h1, h2, h3, h4, strong {
+    font-weight: 700;
+}
+
 body {
     background-color: var(--background);
     font-family: var(--main-font);
@@ -78,8 +82,13 @@ body.dark {
     gap: 5px;
 }
 
-.buttons a, button {
+.buttons a,
+.buttons button {
     color: var(--text-color);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font: inherit;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -90,6 +99,7 @@ body.dark {
 }
 
 .buttons a:hover,
+.buttons button:hover,
 .buttons #buttonHovered {
     background-color: var(--main-color-transparent);
     color: var(--main-color);
@@ -128,7 +138,6 @@ main p {
     display: flex;
     justify-content: space-between;
     gap: 5%;
-    min-height: 100vh;
 }
 
 .content {
@@ -168,18 +177,6 @@ th {
 
 td p {
     margin: 0 0 6px;
-}
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #080808;
-    border-top: 1px solid var(--border-lines);
-    text-align: center;
-    padding: 25px;
-    color: var(--main-color);
-    margin-top: 50px;
 }
 
 .gallery-showcase {
@@ -292,11 +289,124 @@ footer {
     border-color: var(--main-color);
 }
 
+.card {
+    background: var(--menu-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    width: 150%;
+}
+
+.card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-content strong {
+    padding: 10px 20px;
+    font-size: 150%;
+    color: var(--text-color);
+}
+
+.card-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-buttons a {
+    text-decoration: none;
+}
+
+.card button {
+    padding: 10px 20px;
+    background: #FF5B4D;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#green {
+    background: #22AA27;
+}
+
+.card button:hover {
+    background: #a53c32;
+}
+
+.card button#green:hover {
+    background: #187a1b;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #080808;
+    border-top: 1px solid var(--border-lines);
+    padding: 25px;
+    color: var(--main-color);
+    margin-top: 50px;
+}
 
 @media (max-width: 990px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 4%;
+        min-height: auto;
+    }
+
+    .headerLogo {
+        gap: 10px;
+    }
+
+    .headerLogo img {
+        height: 36px;
+        width: auto;
+    }
+
+    .headerLogo h1 {
+        font-size: 1.2rem;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .buttons a,
+    .buttons button {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        margin-top: 130px;
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+
+    main > img {
+        max-height: 240px;
+    }
+
     .content-container {
         flex-direction: column;
-        gap: 24px;
+        gap: 20px;
     }
 
     .content-container table {
@@ -306,8 +416,55 @@ footer {
         flex: none;
     }
 
+    .card {
+        width: 100%;
+        order: -1;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .card-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .card-content strong {
+        padding: 0;
+        font-size: 1.25rem;
+    }
+
+    .card-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .card-buttons a {
+        flex: 1 1 auto;
+    }
+
+    .card button {
+        width: 100%;
+        justify-content: center;
+    }
+
     .gallery-showcase {
         flex-direction: column;
+        margin: 20px 0 35px;
+    }
+
+    .gallery-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .gallery-caption {
+        padding: 10px 12px;
+        font-size: 0.85rem;
     }
 
     .gallery-thumbs-list {
@@ -322,7 +479,14 @@ footer {
     }
 
     .thumb-item {
-        flex: 0 0 140px;
-        width: 140px;
+        flex: 0 0 130px;
+        width: 130px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 20px 15px;
     }
 }
